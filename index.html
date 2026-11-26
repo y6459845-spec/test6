@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4eee2">
+<title>测测你的灵魂对应哪位中国历史人物</title>
+<meta name="description" content="24 道生活化选择题，测出你骨子里的中国性格：谋士、帝王、文人、侠客、诗人、将领，还是隐士？">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+/* ============================================================
+   0. 基础变量与纸感底色
+============================================================ */
+:root{
+  --paper:#f4eee2;
+  --card:#fbf7ee;
+  --ink:#1d1a16;
+  --ink-soft:#3b3630;
+  --muted:#867c6e;
+  --line:rgba(29,26,22,.13);
+  --line-strong:rgba(29,26,22,.26);
+  --cinnabar:#a23a2a;
+  --cinnabar-soft:#bf5a43;
+  --gold:#b0894f;
+  --gold-soft:rgba(176,137,79,.36);
+  --jade:#5d7162;
+  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --shadow:0 26px 70px rgba(44,35,23,.13);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;background:#f4eee2;min-height:100%}
+body{
+  position:relative;
+  margin:0;padding:0;min-height:100svh;color:var(--ink);font-family:var(--sans);
+  background:
+    radial-gradient(1100px 620px at 78% -8%,rgba(176,137,79,.17),transparent 62%),
+    radial-gradient(900px 700px at -6% 108%,rgba(47,72,86,.11),transparent 60%),
+    linear-gradient(180deg,#f7f2e7 0%,#f3ecdf 55%,#eee5d4 100%);
+  background-attachment:scroll;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.22;
+  mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='150' height='150' filter='n' opacity='0.5'/%3E%3C/svg%3E");
+}
+::selection{background:rgba(162,58,42,.18)}
+button{font-family:inherit;color:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid var(--cinnabar);outline-offset:3px}
+
+/* ============================================================
+   1. 山水、印章等公共装饰
+============================================================ */
+.ink-scape{
+  position:fixed;left:0;right:0;bottom:0;width:100%;height:min(40vh,390px);
+  z-index:0;pointer-events:none;opacity:.9;transition:opacity .5s ease;
+}
+body[data-view="result"] .ink-scape{opacity:0}
+.seal{
+  display:grid;grid-template-columns:1fr 1fr;place-items:center;
+  width:52px;height:52px;background:var(--cinnabar);color:#f8f0e3;
+  font-family:var(--serif);font-size:14px;line-height:1;letter-spacing:0;
+  border-radius:3px;box-shadow:inset 0 0 0 3px rgba(248,240,227,.2);
+  transform:rotate(2.5deg);opacity:.94;flex:none;
+}
+.seal span{display:block;transform:translateY(-.5px)}
+.seal.single{display:flex;align-items:center;justify-content:center;font-size:22px}
+
+/* ============================================================
+   2. 视图切换
+============================================================ */
+.view{display:none;position:relative;z-index:2}
+.view.is-active{display:block;animation:viewIn .65s cubic-bezier(.2,.7,.2,1) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ============================================================
+   3. 首页
+============================================================ */
+.home-inner{
+  position:relative;z-index:2;min-height:100svh;max-width:1240px;margin:0 auto;
+  display:grid;grid-template-rows:auto 1fr auto;
+  padding:clamp(18px,3vw,34px) clamp(18px,5vw,62px) clamp(16px,2.6vw,26px);
+}
+.home-top{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:16px;
+  padding-bottom:14px;border-bottom:1px solid rgba(29,26,22,.09);
+}
+.top-brand{font-family:var(--serif);font-size:11px;letter-spacing:.32em;color:var(--ink-soft);line-height:1.9}
+.top-brand em{display:block;font-style:normal;font-size:8px;letter-spacing:.36em;color:var(--muted)}
+.side-note{
+  position:absolute;left:clamp(20px,3.4vw,46px);top:50%;transform:translateY(-50%);
+  writing-mode:vertical-rl;font-family:var(--serif);font-size:10px;letter-spacing:.46em;
+  color:rgba(29,26,22,.32);display:none;user-select:none;
+}
+.side-note.side-right{left:auto;right:clamp(20px,3.4vw,46px);color:rgba(29,26,22,.24);letter-spacing:.4em}
+.hero{
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;position:relative;padding:clamp(26px,5vh,54px) 0 clamp(20px,4vh,40px);
+}
+.kicker{
+  display:inline-flex;align-items:center;gap:14px;
+  font-size:10px;letter-spacing:.46em;color:var(--gold);
+  margin-bottom:clamp(16px,3.4vh,30px);
+}
+.kicker::before,.kicker::after{content:"";width:24px;height:1px;background:rgba(176,137,79,.55);flex:none}
+h1{
+  font-family:var(--serif);font-weight:600;font-size:clamp(39px,7.2vw,72px);
+  line-height:1.34;letter-spacing:.06em;margin:0;color:var(--ink);
+  text-wrap:balance;
+}
+h1 .mark{
+  color:var(--cinnabar);position:relative;display:inline-block;
+  padding:0 .05em .1em;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='12' viewBox='0 0 200 12'%3E%3Cpath d='M3 8 C 45 2, 110 11, 196 4' stroke='%23a23a2a' stroke-width='2.2' fill='none' stroke-linecap='round' opacity='0.5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:50% calc(100% + 1px);background-size:100% 9px;
+}
+.hero-sub{
+  margin-top:clamp(20px,3.4vh,32px);font-size:clamp(13px,1.5vw,15px);
+  letter-spacing:.2em;color:var(--ink-soft);
+}
+.hero-desc{
+  margin-top:12px;font-size:12px;line-height:2;color:var(--muted);letter-spacing:.05em;
+}
+.stats{
+  display:flex;justify-content:center;align-items:center;
+  gap:clamp(18px,4vw,42px);margin-top:clamp(26px,4.6vh,38px);
+}
+.stat{text-align:center;min-width:58px}
+.stat b{display:block;font-family:var(--serif);font-size:clamp(19px,2.4vw,24px);font-weight:600;letter-spacing:.05em;line-height:1.4}
+.stat span{display:block;font-size:9px;letter-spacing:.2em;color:var(--muted);white-space:nowrap}
+.sep{width:1px;height:24px;background:var(--line);flex:none}
+.cast{
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
+  margin-top:clamp(18px,3vh,26px);max-width:620px;font-family:var(--serif);
+  font-size:11.5px;letter-spacing:.16em;color:var(--ink-soft);line-height:2;
+}
+.cast i{font-style:normal;color:var(--gold);margin:0 9px;opacity:.65}
+.cast .plus{color:var(--cinnabar);letter-spacing:.16em}
+.cta{margin-top:clamp(26px,4.4vh,40px);display:flex;flex-direction:column;align-items:center;gap:12px}
+.btn-primary{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:18px;
+  min-width:220px;padding:17px 34px;background:var(--ink);color:#f7f0e2;
+  border:1px solid var(--ink);font-family:var(--serif);font-size:15.5px;
+  letter-spacing:.2em;cursor:pointer;box-shadow:0 14px 34px rgba(29,26,22,.2);
+  transition:transform .3s ease,background .3s ease,border-color .3s ease,box-shadow .3s ease;
+}
+.btn-primary::before{content:"";position:absolute;inset:4px;border:1px solid rgba(176,137,79,.55);pointer-events:none;transition:border-color .3s}
+.btn-primary i{font-style:normal;font-size:16px;letter-spacing:0;transition:transform .3s}
+.btn-primary:hover{background:var(--cinnabar);border-color:var(--cinnabar);transform:translateY(-2px);box-shadow:0 18px 40px rgba(122,44,32,.24)}
+.btn-primary:hover i{transform:translateX(5px)}
+.cta-note{font-size:10px;letter-spacing:.16em;color:var(--muted)}
+.link-restart{
+  background:none;border:none;padding:2px 0;font-size:10px;letter-spacing:.18em;
+  color:var(--muted);text-decoration:underline;text-underline-offset:5px;cursor:pointer;
+}
+.home-foot{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  border-top:1px solid var(--line);padding-top:14px;
+  font-size:9px;letter-spacing:.14em;color:var(--muted);line-height:1.9;
+}
+.home-foot span:last-child{text-align:right}
+@media(min-width:1024px){.side-note{display:block}}
+
+/* ============================================================
+   4. 答题页
+============================================================ */
+.quiz-shell{
+  min-height:100svh;max-width:880px;margin:0 auto;
+  display:flex;flex-direction:column;
+  padding:clamp(14px,2.4vw,26px) clamp(16px,4vw,40px) clamp(16px,2.6vw,26px);
+}
+.quiz-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.icon-btn{
+  width:38px;height:38px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(255,255,255,.36);font-size:15px;line-height:1;
+  display:grid;place-items:center;cursor:pointer;color:var(--ink-soft);
+  transition:background .25s,border-color .25s,transform .25s;
+}
+.icon-btn:hover{background:#fffdf7;border-color:var(--gold);transform:translateX(-2px)}
+.brand{font-family:var(--serif);font-size:10.5px;letter-spacing:.4em;color:var(--muted);white-space:nowrap}
+.count{justify-self:end;font-family:var(--serif);font-size:11px;letter-spacing:.1em;color:var(--muted);white-space:nowrap}
+.count b{font-size:22px;font-weight:600;color:var(--ink);margin-right:2px;font-variant-numeric:tabular-nums}
+.progress-wrap{margin-top:14px}
+.progress{position:relative;height:2px;background:rgba(29,26,22,.1);overflow:visible}
+.progress-fill{
+  position:absolute;left:0;top:0;height:100%;width:0;
+  background:linear-gradient(90deg,var(--cinnabar),var(--gold));
+  transition:width .55s cubic-bezier(.2,.7,.2,1);
+}
+.progress-fill::after{
+  content:"";position:absolute;right:-3px;top:-3px;width:8px;height:8px;border-radius:50%;
+  background:var(--gold);box-shadow:0 0 0 3px rgba(176,137,79,.16);
+  transition:opacity .3s;opacity:.9;
+}
+.q-panel{
+  flex:1;display:flex;flex-direction:column;justify-content:center;
+  position:relative;padding:clamp(26px,4.6vh,48px) 0 clamp(18px,3vh,28px);
+  will-change:opacity,transform;
+}
+.q-ghost{
+  position:absolute;right:-2px;top:2%;font-family:var(--serif);font-weight:700;
+  font-size:clamp(86px,17vw,148px);line-height:1;letter-spacing:-.04em;
+  color:rgba(29,26,22,.048);pointer-events:none;user-select:none;
+}
+.q-tag{
+  display:flex;align-items:center;gap:10px;margin-bottom:14px;
+  font-size:9.5px;letter-spacing:.3em;color:var(--gold);
+}
+.q-tag::before{content:"";width:24px;height:1px;background:var(--gold);opacity:.8}
+.q-text{
+  position:relative;z-index:1;font-family:var(--serif);font-weight:600;
+  font-size:clamp(20px,3.5vw,29px);line-height:1.78;letter-spacing:.025em;
+  margin:0;max-width:690px;text-wrap:pretty;
+}
+.q-hint{margin:12px 0 0;font-size:10px;letter-spacing:.18em;color:var(--muted)}
+.options{display:flex;flex-direction:column;gap:9px;margin-top:clamp(22px,4vh,32px);max-width:690px}
+.opt{
+  display:grid;grid-template-columns:27px 1fr auto;align-items:center;gap:14px;
+  width:100%;padding:14px 17px;text-align:left;cursor:pointer;
+  background:rgba(255,252,245,.5);border:1px solid rgba(29,26,22,.14);border-radius:2px;
+  color:var(--ink-soft);font-size:14.5px;line-height:1.7;letter-spacing:.01em;
+  transition:background .25s ease,border-color .25s ease,transform .25s ease,box-shadow .25s ease,color .25s ease;
+}
+.opt .letter{
+  width:25px;height:25px;display:grid;place-items:center;
+  font-family:var(--serif);font-size:13px;color:var(--cinnabar);
+  border:1px solid rgba(162,58,42,.38);border-radius:50%;flex:none;
+  transition:background .25s,color .25s,border-color .25s;
+}
+.opt .tick{opacity:0;font-size:13px;color:var(--gold);transform:translateX(-4px);transition:.25s}
+@media(hover:hover){
+  .opt:hover{background:#fffdf7;border-color:var(--gold-soft);transform:translateY(-2px);box-shadow:0 10px 24px rgba(50,40,25,.09);color:var(--ink)}
+  .opt:hover .letter{background:rgba(162,58,42,.06)}
+}
+.opt.is-selected{
+  background:var(--ink);border-color:var(--ink);color:#f7f0e2;
+  box-shadow:0 12px 26px rgba(29,26,22,.18);transform:translateY(-1px);
+}
+.opt.is-selected .letter{background:rgba(247,240,226,.08);border-color:rgba(176,137,79,.7);color:#e8c88f}
+.opt.is-selected .tick{opacity:1;transform:none;color:#e8c88f}
+.quiz-foot{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  border-top:1px solid var(--line);padding-top:11px;
+  font-size:9.5px;letter-spacing:.16em;color:var(--muted);
+}
+.back-link{
+  background:none;border:none;padding:7px 0;font-size:10px;letter-spacing:.16em;
+  color:var(--ink-soft);cursor:pointer;transition:color .2s;
+}
+.back-link:hover{color:var(--cinnabar)}
+.back-link[disabled]{opacity:.3;cursor:default}
+
+/* ============================================================
+   5. 结算遮罩
+============================================================ */
+.veil{
+  position:fixed;inset:0;z-index:60;display:grid;place-items:center;
+  background:rgba(244,238,226,.94);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+  opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;
+}
+.veil.is-on{opacity:1;visibility:visible}
+.veil-inner{text-align:center;transform:translateY(8px);transition:transform .5s}
+.veil.is-on .veil-inner{transform:none}
+.ring{
+  width:58px;height:58px;margin:0 auto 22px;border-radius:50%;position:relative;
+  border:1px solid rgba(162,58,42,.22);border-top-color:var(--cinnabar);
+  animation:spin 1.15s linear infinite;
+}
+.ring::after{content:"";position:absolute;inset:8px;border-radius:50%;border:1px solid rgba(176,137,79,.32)}
+.veil-text{font-family:var(--serif);font-size:15px;letter-spacing:.3em;color:var(--ink-soft)}
+.veil-sub{margin-top:10px;font-size:9.5px;letter-spacing:.2em;color:var(--muted)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ============================================================
+   6. 结果页
+============================================================ */
+.result-shell{
+  max-width:880px;margin:0 auto;
+  padding:clamp(14px,3vw,30px) clamp(11px,2.6vw,28px) 34px;
+}
+.archive{
+  position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#fbf7ee 0%,#f5edde 62%,#efe5d3 100%);
+  border:1px solid rgba(29,26,22,.16);
+  box-shadow:var(--shadow);
+  padding:clamp(20px,4.4vw,48px) clamp(19px,4.4vw,52px) clamp(26px,4.6vw,44px);
+}
+.archive::before{content:"";position:absolute;inset:8px;border:1px solid rgba(176,137,79,.3);pointer-events:none}
+.archive::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+  background:radial-gradient(600px 300px at 50% 0,rgba(176,137,79,.16),transparent 70%);
+}
+.archive-top{
+  position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;
+  gap:14px;border-bottom:1px solid var(--line);padding-bottom:12px;
+  font-size:8.5px;letter-spacing:.24em;color:var(--muted);
+}
+.archive-top b{font-weight:400;color:var(--ink-soft)}
+.res-hero{position:relative;text-align:center;padding:clamp(26px,4vw,38px) 0 2px}
+.res-seal{
+  position:absolute;right:0;top:22px;width:52px;height:52px;
+  background:var(--cinnabar);color:#f9f1e4;display:grid;place-items:center;
+  font-family:var(--serif);font-size:25px;border-radius:3px;
+  box-shadow:inset 0 0 0 3px rgba(249,241,228,.22);transform:rotate(3deg);
+  animation:sealIn .7s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes sealIn{from{opacity:0;transform:rotate(-8deg) scale(.88)}to{opacity:1;transform:rotate(3deg) scale(1)}}
+.res-kicker{font-size:9px;letter-spacing:.42em;color:var(--gold)}
+.res-name{
+  font-family:var(--serif);font-weight:700;font-size:clamp(50px,8.6vw,84px);
+  line-height:1.2;letter-spacing:.14em;text-indent:.14em;
+  margin:10px 0 4px;color:var(--ink);
+}
+.res-pinyin{font-size:9px;letter-spacing:.3em;color:var(--muted);text-transform:uppercase}
+.res-meta{margin-top:12px;font-size:11px;letter-spacing:.2em;color:var(--ink-soft)}
+.res-rare{
+  display:inline-block;margin-top:13px;padding:4px 12px;
+  border:1px solid var(--gold-soft);color:#8a6a38;
+  font-size:8.5px;letter-spacing:.26em;background:rgba(255,255,255,.28);
+}
+.res-tagline{
+  font-family:var(--serif);font-size:clamp(18px,2.8vw,24px);line-height:1.9;
+  color:var(--cinnabar);margin:clamp(20px,3.6vw,30px) auto 0;max-width:590px;
+  padding:0 8px;letter-spacing:.04em;text-wrap:balance;
+}
+.res-tagline::before,.res-tagline::after{
+  content:"";display:block;width:26px;height:1px;background:rgba(162,58,42,.3);margin:12px auto;
+}
+.block-title{
+  display:flex;align-items:center;gap:11px;margin:24px 0 14px;
+  font-size:9px;letter-spacing:.28em;color:var(--muted);
+}
+.block-title::after{content:"";flex:1;height:1px;background:var(--line)}
+.spectrum{position:relative;z-index:1;padding-top:4px}
+.dim{display:grid;grid-template-columns:52px 1fr 32px;align-items:center;gap:11px;margin:8px 0}
+.dim-name{font-family:var(--serif);font-size:13.5px;letter-spacing:.1em;color:var(--ink-soft)}
+.dim-track{display:block;height:5px;background:rgba(29,26,22,.075);position:relative;overflow:hidden}
+.dim-fill{
+  display:block;height:100%;width:0;
+  background:linear-gradient(90deg,rgba(162,58,42,.62),var(--gold));
+  transition:width 1.05s cubic-bezier(.16,.8,.24,1);
+}
+.dim.is-top .dim-name{color:var(--cinnabar);font-weight:600}
+.dim.is-top .dim-fill{background:linear-gradient(90deg,var(--cinnabar),var(--cinnabar-soft))}
+.dim-val{font-size:11px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.reading{margin-top:15px;font-size:11px;line-height:1.95;color:var(--muted);letter-spacing:.04em}
+.reading b{font-weight:500;color:var(--cinnabar)}
+.reading i{font-style:normal;color:var(--ink-soft)}
+
+.sec{
+  position:relative;z-index:1;display:grid;grid-template-columns:44px 1fr;
+  gap:clamp(10px,2.2vw,18px);padding:clamp(20px,3.4vw,28px) 0;
+  border-top:1px solid var(--line);
+}
+.sec-no{font-family:var(--serif);font-size:11.5px;letter-spacing:.14em;color:var(--cinnabar);padding-top:4px;white-space:nowrap}
+.sec h3{font-family:var(--serif);font-weight:600;font-size:16.5px;letter-spacing:.16em;margin:0 0 9px}
+.sec p{margin:0;font-size:14.5px;line-height:2.06;color:#3b3630;letter-spacing:.015em;text-wrap:pretty}
+.traits{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.trait{
+  font-size:10px;letter-spacing:.14em;padding:5px 11px;
+  border:1px solid rgba(176,137,79,.45);color:#6c5839;background:rgba(255,255,255,.35);
+}
+.quote{
+  position:relative;z-index:1;border-top:1px solid var(--line);
+  padding:clamp(24px,4vw,34px) 0 6px;text-align:center;
+}
+.quote::before{
+  content:"“";font-family:var(--serif);font-size:36px;color:rgba(176,137,79,.55);
+  position:absolute;left:50%;transform:translate(-50%,-4px);top:clamp(8px,1.4vw,14px);line-height:1;
+}
+.quote p{
+  font-family:var(--serif);font-size:clamp(16px,2.5vw,19.5px);line-height:1.9;
+  color:var(--ink-soft);margin:14px auto 0;max-width:520px;letter-spacing:.05em;text-wrap:balance;
+}
+.quote cite{display:block;margin-top:10px;font-style:normal;font-size:9.5px;letter-spacing:.2em;color:var(--muted)}
+.archive-foot{
+  position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;
+  gap:14px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);
+  font-size:8.5px;letter-spacing:.16em;color:var(--muted);line-height:1.8;
+}
+.archive-foot .seal{width:38px;height:38px;font-size:10px;transform:rotate(-2deg)}
+
+.res-actions{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.action-row{display:grid;grid-template-columns:1.15fr 1fr;gap:10px}
+.btn-solid,.btn-line{
+  padding:15px 12px;font-family:var(--serif);font-size:13px;letter-spacing:.16em;
+  cursor:pointer;border-radius:1px;transition:background .25s,color .25s,border-color .25s,transform .25s;
+}
+.btn-solid{background:var(--ink);color:#f7f0e3;border:1px solid var(--ink)}
+.btn-solid:hover{background:var(--cinnabar);border-color:var(--cinnabar);transform:translateY(-1px)}
+.btn-line{background:rgba(255,252,245,.55);color:var(--ink-soft);border:1px solid var(--line-strong)}
+.btn-line:hover{background:#fffdf7;border-color:var(--gold);transform:translateY(-1px)}
+.res-actions .btn-text{
+  background:none;border:none;padding:10px 4px;cursor:pointer;
+  font-size:10px;letter-spacing:.18em;color:var(--muted);text-decoration:underline;text-underline-offset:5px;
+}
+.res-links{display:flex;align-items:center;justify-content:center;gap:14px}
+.res-links em{font-style:normal;color:var(--line-strong);font-size:10px}
+.res-note{text-align:center;font-size:9px;letter-spacing:.14em;color:var(--muted);line-height:1.9;padding:0 12px}
+
+/* ============================================================
+   7. 提示条
+============================================================ */
+.toast{
+  position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));
+  transform:translate(-50%,12px);z-index:80;pointer-events:none;
+  background:rgba(29,26,22,.93);color:#f8f1e4;padding:10px 22px;border-radius:999px;
+  font-size:11px;letter-spacing:.13em;white-space:nowrap;max-width:86vw;
+  opacity:0;visibility:hidden;transition:opacity .3s,transform .3s,visibility .3s;
+  box-shadow:0 10px 30px rgba(0,0,0,.18);
+}
+.toast.is-on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* ============================================================
+   8. 窄屏与动效偏好
+============================================================ */
+@media(max-width:480px){
+  .archive-top .top-en,.archive-top .top-date{display:none}
+  .archive-top{font-size:9px;letter-spacing:.2em}
+  .res-hero{padding-top:48px}
+  .res-seal{top:0;right:0}
+}
+@media(max-width:360px){
+  .quote p{font-size:14.5px;letter-spacing:.02em}
+  .hero-sub{font-size:11.5px;letter-spacing:.12em}
+  .cast{display:block;text-align:center;letter-spacing:.12em;line-height:2.05}
+  .cast i{display:none}
+  .cast span{display:inline-block;margin:0 5px}
+  .cast .plus{display:block;margin-top:2px}
+  .home-foot{flex-direction:column;align-items:flex-start;gap:3px}
+  .home-foot span:last-child{text-align:left}
+  .res-seal{width:38px;height:38px;font-size:18px}
+  .res-hero{padding-top:44px}
+  .reading{font-size:10.5px}
+  .res-note{font-size:8.5px;letter-spacing:.1em}
+  .res-note{max-width:300px;margin-left:auto;margin-right:auto}
+}
+@media(max-width:430px){
+  .home-top .seal{width:46px;height:46px;font-size:12.5px}
+  .stats{gap:14px}
+  .stat{min-width:52px}
+  .stat span{font-size:8px;letter-spacing:.14em}
+  .sep{height:22px}
+  .hero-desc{font-size:11px}
+  .cast{font-size:10.5px}
+  .cast i{margin:0 7px}
+  .opt{font-size:14px;padding:13px 14px;gap:11px;grid-template-columns:24px 1fr auto}
+  .opt .letter{width:23px;height:23px;font-size:12px}
+  .q-ghost{top:1%;opacity:.9}
+  .res-seal{width:44px;height:44px;font-size:21px;top:18px}
+  .archive{padding-left:18px;padding-right:18px}
+  .sec{grid-template-columns:36px 1fr;gap:9px}
+  .sec p{font-size:13.5px}
+  .action-row{grid-template-columns:1fr 1fr}
+  .btn-solid,.btn-line{font-size:12px;letter-spacing:.1em;padding:14px 8px}
+  .archive-foot{font-size:8px}
+}
+@media(max-width:360px){
+  .res-hero{padding-top:46px}
+  .res-seal{width:38px;height:38px;font-size:18px;top:0;right:0}
+}
+
+/* ============================================================
+   13. 口令弹窗
+============================================================ */
+body.is-locked{overflow:hidden}
+body.is-locked #app{visibility:hidden}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.gate{
+  position:fixed;inset:0;z-index:120;
+  display:flex;align-items:flex-start;justify-content:center;
+  padding:22px 18px;
+  padding:calc(22px + env(safe-area-inset-top)) 18px calc(22px + env(safe-area-inset-bottom));
+  overflow-y:auto;
+  background-color:rgba(18,15,11,.66);
+  background-image:radial-gradient(760px 520px at 50% 4%,rgba(162,58,42,.12),transparent 62%);
+  -webkit-backdrop-filter:blur(8px) saturate(.82);
+  backdrop-filter:blur(8px) saturate(.82);
+  transition:opacity .45s ease,visibility .45s ease;
+}
+.gate.is-off{opacity:0;visibility:hidden;pointer-events:none}
+.gate-card{
+  position:relative;width:min(432px,100%);margin:auto;
+  padding:clamp(30px,5.4vw,44px) clamp(24px,6vw,40px) clamp(24px,4.6vw,32px);
+  background:linear-gradient(158deg,#fffdf7 0%,#f7f0e2 58%,#f1e7d5 100%);
+  border:1px solid rgba(29,26,22,.26);
+  box-shadow:0 34px 90px rgba(0,0,0,.38),inset 0 0 0 1px rgba(255,255,255,.55);
+  text-align:center;
+  animation:gateCardIn .7s cubic-bezier(.2,.76,.2,1) both;
+  transition:border-color .3s ease;
+}
+.gate-card.is-ok{border-color:rgba(176,137,79,.72)}
+.gate-card::before{content:"";position:absolute;inset:9px;border:1px solid rgba(176,137,79,.32);pointer-events:none}
+.gate-seal{
+  position:absolute;top:-15px;right:26px;width:44px;height:44px;
+  display:grid;place-items:center;background:var(--cinnabar);color:#f8f0e3;
+  font-family:var(--serif);font-size:20px;line-height:1;border-radius:3px;
+  box-shadow:inset 0 0 0 3px rgba(248,240,227,.18),0 6px 18px rgba(162,58,42,.25);
+  transform:rotate(-3deg);
+}
+.gate-brand{position:relative;z-index:1;font-family:var(--serif);font-size:11px;letter-spacing:.3em;color:var(--ink-soft);line-height:1.7}
+.gate-brand em{display:block;font-style:normal;font-size:7px;letter-spacing:.4em;color:var(--muted);margin-top:3px}
+.gate-title{
+  position:relative;z-index:1;margin:26px 0 24px;font-family:var(--serif);font-weight:600;
+  font-size:clamp(22px,6.2vw,28px);line-height:1.4;letter-spacing:.06em;color:var(--ink);
+}
+.gate-form{position:relative;z-index:1;display:flex;flex-direction:column;gap:11px;margin:0}
+.gate-input{
+  width:100%;height:54px;padding:0 12px;border:1px solid rgba(29,26,22,.22);border-radius:2px;
+  background:rgba(255,253,248,.88);color:var(--ink);
+  font-family:var(--serif);font-size:19px;font-weight:500;letter-spacing:.16em;text-align:center;text-transform:uppercase;
+  outline:none;transition:border-color .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.gate-input:focus{border-color:var(--cinnabar);box-shadow:0 0 0 3px rgba(162,58,42,.1);background:#fffdf8}
+.gate-input.is-error{border-color:var(--cinnabar);animation:gateShake .36s ease}
+.gate-btn{
+  height:52px;border:1px solid #1d1a16;border-radius:2px;background:var(--ink);color:#f7f0e2;
+  font-family:var(--serif);font-size:13px;font-weight:500;letter-spacing:.24em;cursor:pointer;
+  transition:background .25s ease,border-color .25s ease,color .25s ease,transform .25s ease;
+}
+.gate-btn:hover{background:#2a251e;border-color:var(--gold);color:#fff8ea}
+.gate-btn:active{transform:translateY(1px)}
+.gate-btn:disabled{opacity:.72;cursor:default;transform:none}
+.gate-err{
+  position:relative;z-index:1;min-height:18px;margin:10px 0 0;
+  font-size:12px;line-height:1.7;letter-spacing:.03em;color:var(--cinnabar);transition:color .2s ease;
+}
+.gate-noscript{
+  position:relative;z-index:1;margin:12px 0 0;padding:10px 12px;
+  border:1px solid rgba(162,58,42,.24);background:rgba(162,58,42,.05);
+  font-size:11px;line-height:1.8;color:var(--cinnabar);
+}
+@keyframes gateCardIn{from{opacity:0;transform:translateY(18px) scale(.982)}to{opacity:1;transform:none}}
+@keyframes gateShake{0%,100%{transform:translateX(0)}18%{transform:translateX(-6px)}36%{transform:translateX(5px)}54%{transform:translateX(-4px)}72%{transform:translateX(3px)}86%{transform:translateX(-2px)}}
+@media(max-width:430px){
+  .gate{padding:18px 14px;padding:calc(18px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom))}
+  .gate-card{padding:30px 22px 24px}
+  .gate-seal{width:40px;height:40px;font-size:18px;right:20px;top:-13px}
+  .gate-title{margin-top:24px;margin-bottom:20px}
+}
+@media(max-width:360px){
+  .gate-title{letter-spacing:0}
+}
+@media(max-height:620px){
+  .gate{padding-top:14px;padding-bottom:14px}
+  .gate-card{padding-top:26px}
+  .gate-title{margin-top:20px;margin-bottom:18px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-delay:0ms !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body class="is-locked">
+
+<!-- ===== 口令验证 ===== -->
+<div id="gate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gate-card" id="gateCard">
+    <div class="gate-seal" aria-hidden="true">符</div>
+    <div class="gate-brand">靈魂檔案<em>SOUL ARCHIVE</em></div>
+    <h2 class="gate-title" id="gateTitle">请输入专属口令开启测试</h2>
+    <form class="gate-form" id="gateForm" novalidate>
+      <label class="sr-only" for="gateInput">专属口令</label>
+      <input id="gateInput" class="gate-input" type="text" name="code"
+             maxlength="8" inputmode="text" enterkeyhint="go" autocomplete="off"
+             autocapitalize="characters" autocorrect="off" spellcheck="false"
+             aria-describedby="gateErr">
+      <button id="gateBtn" class="gate-btn" type="submit">开启测试</button>
+    </form>
+    <noscript>
+      <p class="gate-noscript">请开启 JavaScript 后刷新页面。</p>
+    </noscript>
+    <p class="gate-err" id="gateErr" role="alert" aria-live="polite"></p>
+  </div>
+</div>
+
+<!-- ===== 装饰：远山 ===== -->
+<svg class="ink-scape" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <filter id="farBlur"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="nearBlur"><feGaussianBlur stdDeviation="4"/></filter>
+  </defs>
+  <g filter="url(#farBlur)" fill="#2f4858" opacity=".065">
+    <path d="M-40,466 C70,432 120,372 210,382 C300,392 340,456 420,446 C520,434 570,348 670,356 C770,364 810,446 900,436 C1000,424 1040,340 1130,350 C1220,360 1260,438 1350,428 C1390,424 1420,404 1480,408 L1480,620 L-40,620 Z"/>
+  </g>
+  <g filter="url(#nearBlur)" fill="#1d1a16" opacity=".058">
+    <path d="M-40,558 L80,500 L148,532 L236,438 L310,512 L384,480 L462,542 L556,452 L640,520 L730,462 L806,534 L902,474 L982,544 L1080,458 L1158,524 L1240,486 L1320,548 L1480,498 L1480,620 L-40,620 Z"/>
+  </g>
+  <g filter="url(#nearBlur)" fill="#2f4858" opacity=".05">
+    <path d="M-40,604 C120,590 200,566 300,572 C400,578 470,602 580,596 C700,589 780,560 900,568 C1020,576 1100,602 1200,595 C1300,588 1390,570 1480,574 L1480,620 L-40,620 Z"/>
+  </g>
+</svg>
+
+<main id="app" inert aria-hidden="true">
+
+  <!-- ===== 视图：首页 ===== -->
+  <section id="view-home" class="view is-active" aria-label="测试首页">
+    <div class="home-inner">
+      <div class="side-note" aria-hidden="true">照見古人 · 也照見自己</div>
+      <div class="side-note side-right" aria-hidden="true">以人為鏡 · 可以明得失</div>
+
+      <header class="home-top">
+        <div class="top-brand">靈魂檔案<em>SOUL ARCHIVE</em></div>
+        <div class="seal" aria-label="印章：灵魂有谱">
+          <span>靈</span><span>魂</span><span>有</span><span>譜</span>
+        </div>
+      </header>
+
+      <div class="hero">
+        <div class="kicker">趣味人格 · 靈魂檔案</div>
+        <h1>你的灵魂里<br>住着哪位<span class="mark">古人</span></h1>
+        <p class="hero-sub">24 道生活小题 · 照见你骨子里的中国性格</p>
+        <p class="hero-desc">不考历史，不做心理诊断。<br>只是借古人的一面镜子，看看现在的你。</p>
+
+        <div class="stats" aria-label="测试信息">
+          <div class="stat"><b>24</b><span>道生活题</span></div>
+          <span class="sep" aria-hidden="true"></span>
+          <div class="stat"><b>7</b><span>型人格</span></div>
+          <span class="sep" aria-hidden="true"></span>
+          <div class="stat"><b>3</b><span>分钟</span></div>
+        </div>
+
+        <div class="cast" aria-label="可能匹配的人物类型">
+          <span>谋士</span><i>·</i><span>帝王</span><i>·</i><span>文人</span><i>·</i>
+          <span>侠客</span><i>·</i><span>诗人</span><i>·</i><span>将领</span><i>·</i>
+          <span>隐士</span><span class="plus">　＋1 位隐藏人物</span>
+        </div>
+
+        <div class="cta">
+          <button id="startBtn" class="btn-primary" type="button">
+            <span id="startLabel">开始测一测</span><i aria-hidden="true">→</i>
+          </button>
+          <button id="restartLink" class="link-restart" type="button" hidden>重新开始</button>
+          <span class="cta-note" id="ctaNote">凭第一直觉作答 · 选完自动出结果</span>
+        </div>
+      </div>
+
+      <footer class="home-foot">
+        <span>无需登录 · 全部计算在你的设备上完成</span>
+        <span>趣味测试 · 非专业心理测评</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ===== 视图：答题 ===== -->
+  <section id="view-quiz" class="view" aria-label="答题">
+    <div class="quiz-shell">
+      <header class="quiz-head">
+        <button id="quizHome" class="icon-btn" type="button" aria-label="返回首页">←</button>
+        <div class="brand">靈魂檔案</div>
+        <div class="count"><b id="qCount">01</b><span> / 24</span></div>
+      </header>
+      <div class="progress-wrap">
+        <div class="progress" role="progressbar" aria-valuemin="1" aria-valuemax="24" aria-valuenow="1" aria-label="答题进度">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+      <div id="qPanel" class="q-panel"></div>
+      <footer class="quiz-foot">
+        <button id="prevBtn" class="back-link" type="button">← 上一题</button>
+        <span>单选 · 没有标准答案</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ===== 视图：结果 ===== -->
+  <section id="view-result" class="view" aria-label="测试结果">
+    <div class="result-shell">
+      <article id="archive" class="archive"></article>
+      <div class="res-actions">
+        <div class="action-row">
+          <button id="saveCardBtn" class="btn-solid" type="button">保存分享卡</button>
+          <button id="copyBtn" class="btn-line" type="button">复制结果文案</button>
+        </div>
+        <div class="res-links">
+          <button id="retryBtn" class="btn-text" type="button">重新测一次</button>
+          <em>·</em>
+          <button id="homeBtn" class="btn-text" type="button">返回封面</button>
+        </div>
+      </div>
+      <p class="res-note">长按页面也可直接截图保存 · 分享卡为 3:5 竖图</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== 结算遮罩 ===== -->
+<div id="veil" class="veil" aria-hidden="true">
+  <div class="veil-inner">
+    <div class="ring" aria-hidden="true"></div>
+    <div class="veil-text">正在对照灵魂档案</div>
+    <div class="veil-sub">24 份答案 · 逐条归档</div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<canvas id="shareCanvas" width="1080" height="1800" style="display:none" aria-hidden="true"></canvas>
+
+<script>
+/*__LOGIC_START__*/
+/* ============================================================
+   一、性格维度
+============================================================ */
+const DIMS = [
+  {key:'mou',  label:'谋略', hint:'先看清，再落子'},
+  {key:'po',   label:'魄力', hint:'敢拍板，也敢承担'},
+  {key:'wen',  label:'文心', hint:'对美与表达敏感'},
+  {key:'xia',  label:'侠气', hint:'重情义，先行动'},
+  {key:'qing', label:'共情', hint:'能接住别人的情绪'},
+  {key:'yin',  label:'隐逸', hint:'需要独处与留白'}
+];
+
+/* ============================================================
+   二、24 道生活化单选题
+============================================================ */
+const QUESTIONS = [
+  {text:'周末突然空出一天，你会——', options:[
+    {t:'把待办列成清单，先清掉最要紧的几件', w:{mou:3, po:1}},
+    {t:'约人出门，去一个没去过的地方', w:{xia:3, qing:2}},
+    {t:'找家安静的店，看书、写字、发呆', w:{wen:3, yin:2}},
+    {t:'睡到自然醒，醒了再想干什么', w:{yin:3, qing:1}}
+  ]},
+  {text:'群里有人提出一个明显不靠谱的计划，你通常——', options:[
+    {t:'私下把风险捋清楚，给一个替代方案', w:{mou:3, qing:1}},
+    {t:'直接说“不靠谱”，然后带头改', w:{po:3, xia:2}},
+    {t:'先问大家怎么想，尽量不让谁难堪', w:{qing:3, mou:1}},
+    {t:'不表态，等他们讨论完', w:{yin:3, mou:1}}
+  ]},
+  {text:'做重要决定之前，你更依赖——', options:[
+    {t:'数据和推演，能算的都算一遍', w:{mou:3, yin:1}},
+    {t:'直觉和当下那股劲，想了就去做', w:{xia:3, po:2}},
+    {t:'问信任的人，听听他们的感受', w:{qing:3, mou:1}},
+    {t:'拖到最后，让时间替我选', w:{yin:3, qing:1}}
+  ]},
+  {text:'收到一份包装很朴素的礼物，你会——', options:[
+    {t:'先看实不实用、自己用不用得上', w:{mou:2, yin:2}},
+    {t:'当场拆开，喜欢就大声说出来', w:{xia:3, qing:2}},
+    {t:'先注意到包装纸的纹样和颜色', w:{wen:3, qing:1}},
+    {t:'收好，回家一个人慢慢看', w:{yin:3, wen:1}}
+  ]},
+  {text:'旅行时，你最期待——', options:[
+    {t:'提前排好的路线和预约，一切可控', w:{mou:3, po:1}},
+    {t:'临时拐进一条没人的小巷', w:{xia:3, yin:1}},
+    {t:'博物馆、旧书店、老建筑', w:{wen:3, mou:1}},
+    {t:'坐在湖边，什么都不做', w:{yin:3, qing:1}}
+  ]},
+  {text:'朋友深夜发来一段很长的语音，你会——', options:[
+    {t:'听完，帮他把问题一条条捋顺', w:{mou:3, qing:2}},
+    {t:'直接打电话过去，陪着他', w:{xia:3, qing:2}},
+    {t:'先回一句“我在”，然后慢慢听', w:{qing:3, yin:1}},
+    {t:'第二天早上再回，怕自己说错话', w:{yin:3, mou:1}}
+  ]},
+  {text:'你更容易被哪一种画面打动？', options:[
+    {t:'千军万马，旗帜在风里猎猎作响', w:{po:3, xia:2}},
+    {t:'一个人提剑走进风雪里', w:{xia:3, yin:2}},
+    {t:'窗边一盏灯，桌上半页没写完的字', w:{wen:3, qing:2}},
+    {t:'山雾散开，江面空无一物', w:{yin:3, wen:2}}
+  ]},
+  {text:'团队里没人愿意拍板时，你——', options:[
+    {t:'把选项摆出来，分析利弊', w:{mou:3, qing:1}},
+    {t:'站出来说“就这么办，我负责”', w:{po:3, xia:2}},
+    {t:'挨个问意见，找最大共识', w:{qing:3, mou:1}},
+    {t:'谁爱拍谁拍，我配合就好', w:{yin:3, xia:1}}
+  ]},
+  {text:'被误解的时候，你的第一反应是——', options:[
+    {t:'把事实摆清楚，不吵，但也不让', w:{mou:3, po:1}},
+    {t:'直接怼回去，不能让这口气憋着', w:{xia:3, po:2}},
+    {t:'心里难受，但先不说', w:{qing:3, yin:2}},
+    {t:'算了，懂的人自然懂', w:{yin:3, wen:1}}
+  ]},
+  {text:'你的书桌或手机桌面，通常是——', options:[
+    {t:'分类清楚，随时能找到东西', w:{mou:3, yin:1}},
+    {t:'东西不多，但每样都用得顺手', w:{yin:2, xia:2}},
+    {t:'看着有点乱，但乱里有自己的美感', w:{wen:3, qing:1}},
+    {t:'常换，看当天心情', w:{qing:3, wen:1}}
+  ]},
+  {text:'一场聚会进行到一半，你——', options:[
+    {t:'留意谁被冷落，过去搭句话', w:{qing:3, mou:1}},
+    {t:'成为话题中心，气氛由你带', w:{po:3, xia:1}},
+    {t:'和一个人聊到散场', w:{wen:3, qing:2}},
+    {t:'找个借口先走，回家更舒服', w:{yin:3, xia:1}}
+  ]},
+  {text:'你更愿意把时间花在——', options:[
+    {t:'学一门马上能用上的技能', w:{mou:3, po:1}},
+    {t:'练身体：跑步、打球、打拳', w:{xia:3, po:2}},
+    {t:'写点东西，或者做点手工', w:{wen:3, yin:1}},
+    {t:'散步、发呆、看云', w:{yin:3, qing:1}}
+  ]},
+  {text:'面对一条不公平的规则，你会——', options:[
+    {t:'先研究漏洞，找最省力的解法', w:{mou:3, xia:1}},
+    {t:'当场提出来，哪怕得罪人', w:{xia:3, po:2}},
+    {t:'私下帮一帮受影响的人', w:{qing:3, xia:2}},
+    {t:'不玩了，退出这个局', w:{yin:3, po:1}}
+  ]},
+  {text:'你心里的“理想生活”更接近——', options:[
+    {t:'有一份自己说了算的事业', w:{po:3, mou:1}},
+    {t:'三五好友，随时能出发', w:{xia:3, qing:2}},
+    {t:'一间书房，四季有花', w:{wen:3, yin:2}},
+    {t:'一处山居，不问世事', w:{yin:3, wen:1}}
+  ]},
+  {text:'别人夸你时，你更在意哪一句？', options:[
+    {t:'“这事交给你，我放心”', w:{mou:3, po:1}},
+    {t:'“跟你在一起，特别有安全感”', w:{xia:2, qing:2, po:1}},
+    {t:'“你说话很有意思”', w:{wen:3, qing:1}},
+    {t:'“你活得很自在”', w:{yin:3, xia:1}}
+  ]},
+  {text:'深夜失眠时，你脑子里最常出现——', options:[
+    {t:'明天要做的事，一条条过', w:{mou:3, po:1}},
+    {t:'白天没说出口的那句话', w:{qing:3, xia:1}},
+    {t:'一段旋律、一句诗、一个画面', w:{wen:3, qing:2}},
+    {t:'什么都不想，听窗外的声音', w:{yin:3, wen:1}}
+  ]},
+  {text:'如果要送朋友一件礼物，你会选——', options:[
+    {t:'他最近正好需要的东西', w:{mou:3, qing:1}},
+    {t:'一场说走就走的短途旅行', w:{xia:3, po:1}},
+    {t:'一本你读过、划了线的书', w:{wen:3, qing:2}},
+    {t:'一盆好养的植物', w:{yin:3, wen:1}}
+  ]},
+  {text:'遇到一个很难、但很想要的机会，你——', options:[
+    {t:'先评估最坏结果，能接受就上', w:{mou:3, po:2}},
+    {t:'不管了，先冲，边做边学', w:{xia:3, po:2}},
+    {t:'问问自己是不是真的想要', w:{qing:3, yin:1}},
+    {t:'等一个更合适的时机', w:{yin:3, mou:1}}
+  ]},
+  {text:'你更喜欢哪一种“赢”？', options:[
+    {t:'不战而胜', w:{mou:3, yin:1}},
+    {t:'正面赢，赢得漂亮', w:{po:3, xia:2}},
+    {t:'赢得让人心服口服', w:{wen:2, qing:2, po:1}},
+    {t:'不参与输赢', w:{yin:3, wen:1}}
+  ]},
+  {text:'你的朋友大多怎么形容你？', options:[
+    {t:'想得多、靠得住', w:{mou:3, qing:1}},
+    {t:'仗义、有点冲', w:{xia:3, po:1}},
+    {t:'敏感、有品味', w:{wen:3, qing:2}},
+    {t:'淡、佛、难约', w:{yin:3, xia:1}}
+  ]},
+  {text:'如果突然被推到台前发言，你——', options:[
+    {t:'提前写好提纲，按逻辑讲', w:{mou:3, wen:1}},
+    {t:'即兴发挥，越讲越有状态', w:{po:3, xia:2}},
+    {t:'讲一个故事，讲人的部分', w:{wen:3, qing:2}},
+    {t:'尽量简短，讲完就下台', w:{yin:3, mou:1}}
+  ]},
+  {text:'你手机里最舍不得删的东西是——', options:[
+    {t:'各种备忘和收藏的干货', w:{mou:3, yin:1}},
+    {t:'和朋友旅行的合照', w:{xia:2, qing:3}},
+    {t:'随手拍的天空、花、字', w:{wen:3, qing:1}},
+    {t:'一段没人知道的歌单', w:{yin:3, wen:1}}
+  ]},
+  {text:'面对一段结束的关系，你——', options:[
+    {t:'复盘原因，写下来，然后翻篇', w:{mou:3, qing:1}},
+    {t:'难过一阵，但会主动开始新生活', w:{po:2, xia:2, qing:1}},
+    {t:'很久都走不出来，反复想起细节', w:{qing:3, wen:2}},
+    {t:'接受它发生，不追问', w:{yin:3, qing:1}}
+  ]},
+  {text:'如果此刻可以穿越，你更想——', options:[
+    {t:'站在帝王身边，替他谋一件事', w:{mou:3, po:1}},
+    {t:'在城门口，等一个远行的人', w:{qing:3, wen:1}},
+    {t:'一个人走遍山河，写一本游记', w:{wen:3, xia:2}},
+    {t:'找一座山住下来，不问年月', w:{yin:3, wen:1}}
+  ]}
+];
+
+/* ============================================================
+   三、八份灵魂档案
+============================================================ */
+const FIGURES = [
+  {
+    id:'zhangliang', no:'01', name:'张良', pinyin:'ZHANG LIANG',
+    dyn:'西汉', role:'汉初三杰 · 谋士', cat:'谋士', seal:'謀',
+    v:{mou:5, po:2, wen:3, xia:2, qing:2, yin:4},
+    tagline:'你看得比别人远，所以走得比别人轻。',
+    traits:['深谋远虑','克制自持','知进知退'],
+    personality:'你不太会被眼前的喧闹带走。别人争的是一口气，你算的是一整盘棋。你习惯先观察、再开口，话不多，但常常一句话就落在关键处。你不是没有情绪，只是更愿意把情绪放在结果之后。',
+    reason:'你的答案里有一种很稳定的顺序：先想清楚，再决定要不要动；能借力的时候不硬扛；该退的时候，也不觉得丢脸。这不是冷淡，是你对“代价”两个字天生敏感。',
+    strength:'你的隐藏优势是“预判”。你总能在事情变糟之前，提前挪一步。别人事后复盘，你事前就已经留好了后手。',
+    egg:'张良功成之后没有恋栈，说自己“愿弃人间事，欲从赤松子游”——翻译过来就是：仗打完了，我去养生了。你大概也是那种，项目一结束就立刻消失去休假的人。',
+    quote:'运筹策帷帐中，决胜千里外。', quoteFrom:'刘邦 评张良',
+    card:{personality:'想得远，也放得下。先看清，再落子。', strength:'预判力：事情变糟之前，你已经挪了一步。', egg:'项目一结束，立刻消失去休假。'}
+  },
+  {
+    id:'lishimin', no:'02', name:'李世民', pinyin:'LI SHIMIN',
+    dyn:'唐朝', role:'贞观之治 · 帝王', cat:'帝王', seal:'帝',
+    v:{mou:4, po:5, wen:2, xia:4, qing:2, yin:1},
+    tagline:'你不是喜欢赢，你只是不允许事情烂在那里。',
+    traits:['果断','担当','会用人'],
+    personality:'你身上有一种“先把事推起来”的劲。场面越乱，你越清醒；别人还在互相观望，你已经把人和事排好了顺序。你要的不只是赢，而是把一盘散沙变成一支队伍。',
+    reason:'你的选择里，“我来”“就这么办”“我负责”出现得很多。你不怕做决定，也不怕承担决定的后果；同时你又很在意身边人的状态。这不是矛盾，是领导者才有的双线思维。',
+    strength:'你的隐藏优势是“聚人”。你能让不同脾气的人，愿意朝同一个方向使劲。你给的不只是指令，还有让人信服的道理。',
+    egg:'史书里的李世民其实很爱哭——大臣去世哭、想到百姓哭、被魏征怼了回宫还哭。最硬的决策者，往往有一副很软的心肠。',
+    quote:'以铜为镜，可以正衣冠；以人为镜，可以明得失。', quoteFrom:'唐太宗 李世民',
+    card:{personality:'越是场面乱，你越清醒。', strength:'聚人：让不同脾气的人朝一处使劲。', egg:'最硬的决策者，往往有最软的心肠。'}
+  },
+  {
+    id:'sushi', no:'03', name:'苏轼', pinyin:'SU SHI',
+    dyn:'北宋', role:'东坡居士 · 文人', cat:'文人', seal:'文',
+    v:{mou:2, po:3, wen:5, xia:3, qing:5, yin:3},
+    tagline:'命运给你下雨，你顺手煮了一壶茶。',
+    traits:['通透','有趣','复原力强'],
+    personality:'你对世界的好奇，大过对输赢的执念。你能在最普通的日子里找到滋味：一碗面、一场雨、一句好诗。你不逃避苦，但你有本事把苦过成另一种生活。',
+    reason:'你的答案里，既有对美的敏感，也有对人的体谅。你不太走极端，遇到事先接住，再慢慢消化。比起“赢过谁”，你更在意“这件事有没有意思”。',
+    strength:'你的隐藏优势是“复原力”。别人被生活打一拳会倒下很久，你揉一揉，还能顺手讲个笑话。这种能力，比聪明更稀有。',
+    egg:'苏轼被贬到哪儿，就把哪儿吃明白：黄州有东坡肉，惠州有荔枝，儋州有生蚝。他还写信叮嘱儿子“别让朝里人知道这里海鲜好吃”，怕被抢。你大概也是那种，到哪都能把日子过香的人。',
+    quote:'回首向来萧瑟处，归去，也无风雨也无晴。', quoteFrom:'苏轼《定风波》',
+    card:{personality:'再难的日子，也能被你过出香味。', strength:'复原力：倒下之后，还能顺手讲个笑话。', egg:'被贬到哪，就把哪里的好吃的研究明白。'}
+  },
+  {
+    id:'jingke', no:'04', name:'荆轲', pinyin:'JING KE',
+    dyn:'战国', role:'易水悲歌 · 侠客', cat:'侠客', seal:'俠',
+    v:{mou:1, po:3, wen:1, xia:5, qing:4, yin:1},
+    tagline:'你答应的事，比命重要。',
+    traits:['重诺','血性','孤勇'],
+    personality:'你不太会讲漂亮话，但答应的事一定放在心上。你看不惯的事，很难假装没看见；需要有人站出来的时候，你通常就是那个先动的人。你的义气不挂在嘴上，落在行动里。',
+    reason:'你的选择很直接：不喜欢绕，不喜欢拖，也不喜欢在背后算计。你也会心软，但心软之后，还是会做那个“该做”的决定。你的勇气里，带着一点不管不顾的浪漫。',
+    strength:'你的隐藏优势是“定心”。关键时刻，你的一个动作能让身边的人稳下来。你不是不怕，你只是怕了也照做。',
+    egg:'荆轲其实是个文艺青年：爱读书、爱击剑，还在市集上跟屠夫高渐离喝酒唱歌，唱到旁若无人。最狠的侠客，往往最懂人间烟火。',
+    quote:'风萧萧兮易水寒，壮士一去兮不复还。', quoteFrom:'《易水歌》',
+    card:{personality:'认准了，就不回头。', strength:'定心：你稳住，身边人就稳住了。', egg:'最狠的侠客，往往最懂人间烟火。'}
+  },
+  {
+    id:'libai', no:'05', name:'李白', pinyin:'LI BAI',
+    dyn:'唐朝', role:'诗仙 · 浪漫派', cat:'诗人', seal:'詩',
+    v:{mou:1, po:1, wen:5, xia:5, qing:2, yin:4},
+    tagline:'你活得像一阵风，规矩抓不住你。',
+    traits:['浪漫','自由','天真'],
+    personality:'你身上有一种不肯被安排的东西。你可以在人群里热闹，也可以在半夜突然想去很远的地方。你相信感觉，相信才华，相信“说不定”。现实常常绊你一脚，但你总能爬起来继续做梦。',
+    reason:'你的选择里，“想去”“想试”“不管了”这类冲动很多；同时你又很在意画面的美感、句子的味道。你不是不务实，你只是不愿意为了务实，把心里那点光熄灭。',
+    strength:'你的隐藏优势是“想象力”。你能在别人都说不行的局面里，想出一个新玩法。你未必每一步都稳，但你常常是那个先看见可能性的人。',
+    egg:'李白一辈子想当官，官没当明白，诗却写成了天花板。他真正的“编制”，大概是月亮给的。你也有点这样：主业一般，副业封神。',
+    quote:'仰天大笑出门去，我辈岂是蓬蒿人。', quoteFrom:'李白《南陵别儿童入京》',
+    card:{personality:'不被安排，才是你的活法。', strength:'想象力：别人说不行的局，你能想出新手牌。', egg:'主业一般，副业封神。'}
+  },
+  {
+    id:'huoqubing', no:'06', name:'霍去病', pinyin:'HUO QUBING',
+    dyn:'西汉', role:'封狼居胥 · 将领', cat:'将领', seal:'將',
+    v:{mou:3, po:5, wen:1, xia:5, qing:1, yin:1},
+    tagline:'别人还在犹豫，你已经到了。',
+    traits:['锐利','果敢','天生主角'],
+    personality:'你身上有一种很快的东西：判断快、出手快、翻篇也快。你不喜欢在会议室里反复讨论，你更相信先做起来，在路上修正。你有一种少年气，不服输，也不服老。',
+    reason:'你的答案里，“先冲”“我来”“边做边学”占了上风。你不太纠结细枝末节，也不太在意别人怎么看你。你要的是把事做成，而不是把话说圆。',
+    strength:'你的隐藏优势是“速度”。在别人还在准备的时候，你已经拿到了第一手经验。你的试错成本，往往比别人低。',
+    egg:'汉武帝要给他建宅子，他说“匈奴未灭，无以家为也”。二十四岁，人生刚开场就谢幕，却把整个汉朝的少年气留了下来。你身上也有这种“来不及老”的劲。',
+    quote:'匈奴未灭，何以家为？', quoteFrom:'霍去病',
+    card:{personality:'先到的人，才有资格改写路线。', strength:'速度：别人还在准备，你已经拿到经验。', egg:'二十四岁谢幕，却留下了整个汉朝的少年气。'}
+  },
+  {
+    id:'taoyuanming', no:'07', name:'陶渊明', pinyin:'TAO YUANMING',
+    dyn:'东晋', role:'田园诗人 · 隐士', cat:'隐士', seal:'隱',
+    v:{mou:2, po:1, wen:4, xia:1, qing:3, yin:5},
+    tagline:'你不争，是因为你早就知道自己要什么。',
+    traits:['淡泊','自洽','有骨气'],
+    personality:'你对热闹没有敌意，但也不上瘾。你能一个人待很久，不觉得空；你能把很小的日子，过出很稳的节奏。别人以为你佛系，其实你只是把力气留给了真正在意的事。',
+    reason:'你的选择里，“算了”“不掺和”“回家更舒服”出现得不少。但你不是逃避——你会先想清楚，再决定退出。你的淡，是有选择的淡。',
+    strength:'你的隐藏优势是“低消耗”。你不容易被无效的人和事拖住，所以你能把时间还给自己。这在今天，是一种很贵的能力。',
+    egg:'陶渊明辞官写《归去来兮辞》，很多人以为他潇洒，其实家里还有五个孩子要养。他的归隐不是逃跑，是算过账之后的决定。你也是：看着随性，心里有数。',
+    quote:'采菊东篱下，悠然见南山。', quoteFrom:'陶渊明《饮酒》',
+    card:{personality:'不争，是因为知道什么值得。', strength:'低消耗：把时间从无效的人和事里拿回来。', egg:'看着随性，心里有数。'}
+  },
+  {
+    id:'wangyangming', no:'08', name:'王阳明', pinyin:'WANG YANGMING',
+    dyn:'明朝', role:'心学宗师 · 多面型', cat:'隐藏款', seal:'全',
+    v:{mou:5, po:5, wen:3, xia:4, qing:3, yin:4},
+    hidden:true,
+    tagline:'你既能想明白，也能干到底。',
+    traits:['知行合一','沉静','破局者'],
+    personality:'你很少停在“想”这一步。你会把道理拿去做实验，也会在做的过程中修正道理。你能安静地独处，也能在关键时刻站出来；你不极端，但你有自己的准星。',
+    reason:'你的答案很少只指向一种人：能静下来，也能站出来；看得见美，也下得了狠劲。你不追求样样满分，但你有一种把不同面向拼在一起的能力——这比活成单一标签难得多。',
+    strength:'你的隐藏优势是“整合”。你能把看似矛盾的东西放在一起用：理性与直觉、锋芒与克制、入世与抽离。别人二选一，你可以都要。',
+    egg:'王阳明被贬到贵州龙场，在石洞里悟道；后来带兵平叛，打完仗还在帐中讲课。他是那种“边打仗边上课”的狠人。你大概也是，一边干活，一边还在想这件事到底为什么。',
+    quote:'此心光明，亦复何言。', quoteFrom:'王阳明 临终语',
+    card:{personality:'想得到，也做得到。', strength:'整合：别人二选一，你可以都要。', egg:'边打仗边上课，说的就是你。'}
+  }
+];
+
+/* ============================================================
+   四、评分：标准分 → 百分位 → 轮廓相似度
+============================================================ */
+const STATS = (function(){
+  const s = {};
+  DIMS.forEach(d=>{ s[d.key] = {sum:0, varsum:0}; });
+  QUESTIONS.forEach(q=>{
+    DIMS.forEach(d=>{
+      const vals = q.options.map(o=>o.w[d.key] || 0);
+      const mean = vals.reduce((a,b)=>a+b,0) / vals.length;
+      const varr = vals.reduce((a,b)=>a+(b-mean)*(b-mean),0) / vals.length;
+      s[d.key].sum += mean;
+      s[d.key].varsum += varr;
+    });
+  });
+  return s;
+})();
+
+function scoreAnswers(answers){
+  const raw = {};
+  DIMS.forEach(d=>{ raw[d.key] = 0; });
+  answers.forEach((idx, qi)=>{
+    const opt = QUESTIONS[qi] && QUESTIONS[qi].options[idx];
+    if(!opt) return;
+    DIMS.forEach(d=>{ raw[d.key] += (opt.w[d.key] || 0); });
+  });
+  const z = {};
+  DIMS.forEach(d=>{
+    const sd = Math.sqrt(STATS[d.key].varsum) || 1;
+    z[d.key] = (raw[d.key] - STATS[d.key].sum) / sd;
+  });
+  return {raw:raw, z:z};
+}
+
+/* 将标准分压成 0–100 的倾向指数（逻辑函数近似百分位） */
+function toIndex(z){
+  return 100 / (1 + Math.exp(-1.35 * z));
+}
+
+function cosine(a, b){
+  let dot = 0, na = 0, nb = 0;
+  DIMS.forEach(d=>{
+    dot += a[d.key] * b[d.key];
+    na += a[d.key] * a[d.key];
+    nb += b[d.key] * b[d.key];
+  });
+  return dot / (Math.sqrt(na * nb) || 1);
+}
+
+/* 匹配：以“性格轮廓”而非绝对分数比较，避免某一维度题目多就占便宜 */
+function matchFigure(answers){
+  const base = scoreAnswers(answers);
+  const index = {};
+  DIMS.forEach(d=>{ index[d.key] = toIndex(base.z[d.key]); });
+
+  /* 隐藏款门槛：四项以上都在高位，且彼此相差不大 */
+  const ranked = DIMS.map(d=>index[d.key]).sort((a,b)=>b-a);
+  const balanced = ranked[3] >= 55 && (ranked[0] - ranked[3]) < 16;
+
+  let best = null, bestScore = -9, ranking = [];
+  FIGURES.forEach(f=>{
+    if(f.hidden && !balanced) return;
+    const mean = DIMS.reduce((a,d)=>a+f.v[d.key],0) / DIMS.length;
+    const centered = {};
+    DIMS.forEach(d=>{ centered[d.key] = f.v[d.key] - mean; });
+    let sim = cosine(base.z, centered);
+    if(f.hidden) sim += 0.55;   // 门槛已经很窄，命中即作为隐藏款奖励
+    ranking.push({id:f.id, name:f.name, sim:sim});
+    if(sim > bestScore){ bestScore = sim; best = f; }
+  });
+  ranking.sort((a,b)=>b.sim-a.sim);
+
+  return {figure:best, ranking:ranking, index:index, z:base.z, balanced:balanced, score:bestScore};
+}
+/*__LOGIC_END__*/
+
+/* ============================================================
+   五、界面状态与工具
+============================================================ */
+let gateUnlocked = false;
+
+const state = {
+  current: 0,
+  answers: new Array(QUESTIONS.length).fill(null),
+  locked: false,
+  finished: false,
+  result: null,
+  lastFigure: null
+};
+
+const CN_NUM = ['壹','贰','叁','肆','伍','陆','柒','捌','玖','拾','拾壹','拾贰','拾叁','拾肆','拾伍','拾陆','拾柒','拾捌','拾玖','贰拾','贰拾壹','贰拾贰','贰拾叁','贰拾肆'];
+const LETTERS = ['甲','乙','丙','丁'];
+
+const el = {
+  app: document.getElementById('app'),
+  gate: document.getElementById('gate'),
+  gateCard: document.getElementById('gateCard'),
+  gateForm: document.getElementById('gateForm'),
+  gateInput: document.getElementById('gateInput'),
+  gateBtn: document.getElementById('gateBtn'),
+  gateErr: document.getElementById('gateErr'),
+  home: document.getElementById('view-home'),
+  quiz: document.getElementById('view-quiz'),
+  result: document.getElementById('view-result'),
+  startBtn: document.getElementById('startBtn'),
+  startLabel: document.getElementById('startLabel'),
+  restartLink: document.getElementById('restartLink'),
+  ctaNote: document.getElementById('ctaNote'),
+  qPanel: document.getElementById('qPanel'),
+  qCount: document.getElementById('qCount'),
+  progressFill: document.getElementById('progressFill'),
+  progress: document.querySelector('.progress'),
+  prevBtn: document.getElementById('prevBtn'),
+  quizHome: document.getElementById('quizHome'),
+  archive: document.getElementById('archive'),
+  saveCardBtn: document.getElementById('saveCardBtn'),
+  copyBtn: document.getElementById('copyBtn'),
+  retryBtn: document.getElementById('retryBtn'),
+  homeBtn: document.getElementById('homeBtn'),
+  veil: document.getElementById('veil'),
+  toast: document.getElementById('toast'),
+  canvas: document.getElementById('shareCanvas')
+};
+
+let toastTimer = null;
+function toast(msg){
+  el.toast.textContent = msg;
+  el.toast.classList.add('is-on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.toast.classList.remove('is-on'), 2200);
+}
+
+/* ============================================================
+   口令验证
+============================================================ */
+const GATE_PASSWORD = 'K8M4R9';
+
+function normalizeCode(value){
+  return String(value || '')
+    .replace(/[\uFF01-\uFF5E]/g, function(ch){
+      return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0);
+    })
+    .replace(/\s+/g, '')
+    .toUpperCase();
+}
+
+function showGateError(msg){
+  el.gateErr.textContent = msg;
+  el.gateInput.classList.remove('is-error');
+  void el.gateInput.offsetWidth;
+  el.gateInput.classList.add('is-error');
+  el.gateInput.focus({preventScroll:true});
+  el.gateInput.select();
+}
+
+function unlockGate(){
+  if(gateUnlocked) return;
+  gateUnlocked = true;
+  el.gateCard.classList.add('is-ok');
+  el.gateBtn.disabled = true;
+  document.body.classList.remove('is-locked');
+  el.app.inert = false;
+  el.app.removeAttribute('inert');
+  el.app.removeAttribute('aria-hidden');
+  setTimeout(function(){ el.gate.classList.add('is-off'); }, 300);
+  setTimeout(function(){ el.gate.setAttribute('aria-hidden','true'); }, 780);
+  if(window.matchMedia('(pointer:fine)').matches){
+    setTimeout(function(){ el.startBtn.focus({preventScroll:true}); }, 540);
+  }
+}
+
+function handleGateSubmit(e){
+  e.preventDefault();
+  if(gateUnlocked) return;
+  const code = normalizeCode(el.gateInput.value);
+  el.gateInput.value = code;
+  if(code === GATE_PASSWORD){
+    unlockGate();
+    return;
+  }
+  showGateError('口令错误，请核对后重新输入');
+}
+
+el.gateForm.addEventListener('submit', handleGateSubmit);
+el.gateInput.addEventListener('input', function(){
+  this.value = normalizeCode(this.value);
+  this.classList.remove('is-error');
+  if(!gateUnlocked && el.gateErr.textContent){
+    el.gateErr.textContent = '';
+  }
+});
+
+function setView(name){
+  document.body.dataset.view = name;
+  el.home.classList.toggle('is-active', name === 'home');
+  el.quiz.classList.toggle('is-active', name === 'quiz');
+  el.result.classList.toggle('is-active', name === 'result');
+  window.scrollTo(0, 0);
+}
+
+function pad2(n){ return String(n).padStart(2,'0'); }
+
+function hasProgress(){
+  return !state.finished && state.answers.some(a=>a !== null);
+}
+
+function syncHomeCta(){
+  if(state.finished){
+    el.startLabel.textContent = '再测一次';
+    el.restartLink.hidden = true;
+    el.ctaNote.textContent = '24 道题重新开始 · 看看这次的答案';
+    return;
+  }
+  if(hasProgress()){
+    el.startLabel.textContent = '继续作答 · 第 ' + pad2(state.current + 1) + ' 题';
+    el.restartLink.hidden = false;
+    el.ctaNote.textContent = '上次的作答还留着 · 也可以从头再来';
+    return;
+  }
+  el.startLabel.textContent = '开始测一测';
+  el.restartLink.hidden = true;
+  el.ctaNote.textContent = '凭第一直觉作答 · 选完自动出结果';
+}
+
+/* ============================================================
+   六、题目渲染与切换
+============================================================ */
+function renderQuestion(){
+  const q = QUESTIONS[state.current];
+  const selected = state.answers[state.current];
+  const ghost = pad2(state.current + 1);
+
+  let html = '';
+  html += '<div class="q-ghost" aria-hidden="true">' + ghost + '</div>';
+  html += '<div class="q-tag">生活情境 · 第 ' + CN_NUM[state.current] + ' 则</div>';
+  html += '<h2 class="q-text">' + q.text + '</h2>';
+  html += '<p class="q-hint">别想太久，第一反应最准</p>';
+  html += '<div class="options" role="group" aria-label="选项">';
+  q.options.forEach((o, i)=>{
+    const on = selected === i ? ' is-selected' : '';
+    html += '<button type="button" class="opt' + on + '" data-index="' + i + '" aria-pressed="' + (selected === i) + '">'
+         +  '<span class="letter">' + LETTERS[i] + '</span>'
+         +  '<span class="text">' + o.t + '</span>'
+         +  '<span class="tick" aria-hidden="true">✓</span>'
+         +  '</button>';
+  });
+  html += '</div>';
+  el.qPanel.innerHTML = html;
+
+  el.qCount.textContent = pad2(state.current + 1);
+  const pct = ((state.current + 1) / QUESTIONS.length) * 100;
+  el.progressFill.style.width = pct + '%';
+  el.progress.setAttribute('aria-valuenow', String(state.current + 1));
+  el.prevBtn.disabled = state.current === 0;
+}
+
+function goQuestion(next, dir){
+  if(next < 0 || next >= QUESTIONS.length) return;
+  state.locked = true;
+  const panel = el.qPanel;
+  panel.style.transition = 'opacity .16s ease, transform .16s ease';
+  panel.style.opacity = '0';
+  panel.style.transform = 'translateY(' + (dir > 0 ? -10 : 10) + 'px)';
+
+  setTimeout(()=>{
+    state.current = next;
+    renderQuestion();
+    panel.style.transition = 'none';
+    panel.style.opacity = '0';
+    panel.style.transform = 'translateY(' + (dir > 0 ? 14 : -14) + 'px)';
+    // 强制回流，保证下一帧能播放入场
+    void panel.offsetHeight;
+    requestAnimationFrame(()=>{
+      panel.style.transition = 'opacity .42s cubic-bezier(.2,.7,.2,1), transform .42s cubic-bezier(.2,.7,.2,1)';
+      panel.style.opacity = '1';
+      panel.style.transform = 'translateY(0)';
+      setTimeout(()=>{ state.locked = false; }, 300);
+    });
+  }, 160);
+}
+
+function choose(optIndex){
+  if(state.locked) return;
+  const q = QUESTIONS[state.current];
+  if(!q || !q.options[optIndex]) return;
+
+  state.answers[state.current] = optIndex;
+  state.locked = true;
+
+  const buttons = el.qPanel.querySelectorAll('.opt');
+  buttons.forEach((b, i)=>{
+    const on = i === optIndex;
+    b.classList.toggle('is-selected', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+
+  setTimeout(()=>{
+    if(state.current === QUESTIONS.length - 1){
+      finishTest();
+    }else{
+      goQuestion(state.current + 1, 1);
+    }
+  }, 280);
+}
+
+function resetPanelStyle(){
+  el.qPanel.style.transition = 'none';
+  el.qPanel.style.opacity = '1';
+  el.qPanel.style.transform = 'none';
+}
+
+function beginTest(){
+  if(!gateUnlocked){
+    el.gateInput.focus({preventScroll:true});
+    return;
+  }
+  resetPanelStyle();
+  state.current = 0;
+  state.answers = new Array(QUESTIONS.length).fill(null);
+  state.finished = false;
+  state.result = null;
+  state.locked = false;
+  renderQuestion();
+  setView('quiz');
+  syncHomeCta();
+}
+
+function resumeTest(){
+  resetPanelStyle();
+  state.locked = false;
+  renderQuestion();
+  setView('quiz');
+}
+
+/* ============================================================
+   七、结算与结果渲染
+============================================================ */
+function finishTest(){
+  el.veil.classList.add('is-on');
+  el.veil.setAttribute('aria-hidden', 'false');
+
+  setTimeout(()=>{
+    const res = matchFigure(state.answers);
+    state.result = res;
+    state.lastFigure = res.figure;
+    state.finished = true;
+    renderResult(res);
+    setView('result');
+    el.veil.classList.remove('is-on');
+    el.veil.setAttribute('aria-hidden', 'true');
+    syncHomeCta();
+  }, 1250);
+}
+
+function sectionHTML(no, title, body, extra){
+  return '<section class="sec">'
+       +   '<div class="sec-no">' + no + '</div>'
+       +   '<div>'
+       +     '<h3>' + title + '</h3>'
+       +     '<p>' + body + '</p>'
+       +     (extra || '')
+       +   '</div>'
+       + '</section>';
+}
+
+function renderResult(res){
+  const f = res.figure;
+  const dims = DIMS.map(d=>({key:d.key, label:d.label, val:Math.round(res.index[d.key])}));
+  const sorted = dims.slice().sort((a,b)=>b.val-a.val);
+  const top = sorted[0], second = sorted[1], low = sorted[sorted.length - 1];
+  const now = new Date();
+  const dateStr = now.getFullYear() + ' · ' + pad2(now.getMonth()+1) + ' · ' + pad2(now.getDate());
+
+  let bars = '';
+  dims.forEach(d=>{
+    const isTop = d.key === top.key;
+    bars += '<div class="dim' + (isTop ? ' is-top' : '') + '">'
+         +   '<span class="dim-name">' + d.label + '</span>'
+         +   '<span class="dim-track"><span class="dim-fill" data-w="' + d.val + '"></span></span>'
+         +   '<span class="dim-val">' + d.val + '</span>'
+         + '</div>';
+  });
+
+  let traitHTML = '';
+  f.traits.forEach(t=>{ traitHTML += '<span class="trait">' + t + '</span>'; });
+
+  const html = ''
+    + '<div class="archive-top">'
+    +   '<b>靈魂檔案<span class="top-en"> · SOUL ARCHIVE</span></b>'
+    +   '<span><span class="top-date">' + dateStr + '　·　</span>NO. ' + f.no + ' / 08</span>'
+    + '</div>'
+    + '<header class="res-hero">'
+    +   '<div class="res-seal" aria-hidden="true">' + f.seal + '</div>'
+    +   '<div class="res-kicker">你的灵魂，对应的是</div>'
+    +   '<h1 class="res-name">' + f.name + '</h1>'
+    +   '<div class="res-pinyin">' + f.pinyin + '</div>'
+    +   '<div class="res-meta">' + f.dyn + ' · ' + f.role + '</div>'
+    +   (f.hidden ? '<div class="res-rare">隐藏人物 · 稀有档案</div>' : '')
+    +   '<p class="res-tagline">「' + f.tagline + '」</p>'
+    + '</header>'
+    + '<div class="spectrum">'
+    +   '<div class="block-title">灵魂成分 · SOUL NOTES</div>'
+    +   bars
+    +   '<p class="reading">最浓的一笔是<b>' + top.label + '</b>（' + top.val + '），其次是<i>' + second.label + '</i>（' + second.val + '）；留白最多的是<i>' + low.label + '</i>（' + low.val + '）。<br>不是哪一种人更好，是你把力气用在了不同的地方。</p>'
+    + '</div>'
+    + sectionHTML('壹','性格底色', f.personality, '<div class="traits">' + traitHTML + '</div>')
+    + sectionHTML('贰','为什么是你', f.reason)
+    + sectionHTML('叁','隐藏优势', f.strength)
+    + sectionHTML('肆','趣味彩蛋', f.egg)
+    + '<div class="quote"><p>' + f.quote + '</p><cite>—— ' + f.quoteFrom + '</cite></div>'
+    + '<div class="archive-foot">'
+    +   '<span>测于 ' + dateStr + '<br>趣味人格测试 · 非专业心理测评</span>'
+    +   '<span class="seal" aria-hidden="true"><span>靈</span><span>魂</span><span>有</span><span>譜</span></span>'
+    + '</div>';
+
+  el.archive.innerHTML = html;
+
+  requestAnimationFrame(()=>{
+    setTimeout(()=>{
+      el.archive.querySelectorAll('.dim-fill').forEach(bar=>{
+        bar.style.width = bar.getAttribute('data-w') + '%';
+      });
+    }, 80);
+  });
+
+  /* 结果区逐段浮现 */
+  const blocks = el.archive.querySelectorAll('.sec, .quote, .spectrum');
+  blocks.forEach((b, i)=>{
+    b.style.opacity = '0';
+    b.style.transform = 'translateY(10px)';
+    b.style.transition = 'opacity .55s ease ' + (i * 0.07) + 's, transform .55s ease ' + (i * 0.07) + 's';
+    requestAnimationFrame(()=>{
+      b.style.opacity = '1';
+      b.style.transform = 'none';
+    });
+  });
+}
+
+/* ============================================================
+   八、分享卡绘制
+============================================================ */
+function spacedText(ctx, text, x, y, spacing){
+  const chars = Array.from(text);
+  const widths = chars.map(c=>ctx.measureText(c).width);
+  const total = widths.reduce((a,b)=>a+b,0) + spacing * (chars.length - 1);
+  let cx = x - total / 2;
+  ctx.textAlign = 'left';
+  chars.forEach((c,i)=>{
+    ctx.fillText(c, cx, y);
+    cx += widths[i] + spacing;
+  });
+}
+
+const NO_START_PUNCT = '，。！？、；：”’」』》…—';
+function wrapText(ctx, text, maxWidth){
+  const chars = Array.from(text);
+  const lines = [];
+  let line = '';
+  for(let i=0;i<chars.length;i++){
+    const ch = chars[i];
+    const test = line + ch;
+    if(line && ctx.measureText(test).width > maxWidth){
+      if(NO_START_PUNCT.indexOf(ch) > -1){
+        lines.push(test);
+        line = '';
+        continue;
+      }
+      lines.push(line);
+      line = ch;
+    }else{
+      line = test;
+    }
+  }
+  if(line) lines.push(line);
+  return lines;
+}
+
+function drawShareCard(f, res){
+  const c = el.canvas;
+  const W = c.width, H = c.height;
+  const ctx = c.getContext('2d');
+  if(!ctx) return false;
+
+  ctx.clearRect(0,0,W,H);
+
+  /* 纸底 */
+  const bg = ctx.createLinearGradient(0,0,W,H);
+  bg.addColorStop(0,'#faf5ea');
+  bg.addColorStop(.62,'#f4ecdc');
+  bg.addColorStop(1,'#ece1cf');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0,0,W,H);
+
+  const glow = ctx.createRadialGradient(W/2, 120, 60, W/2, 120, 760);
+  glow.addColorStop(0,'rgba(176,137,79,.20)');
+  glow.addColorStop(1,'rgba(176,137,79,0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0,0,W,H);
+
+  /* 边框 */
+  ctx.strokeStyle = 'rgba(29,26,22,.22)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(52,52,W-104,H-104);
+  ctx.strokeStyle = 'rgba(176,137,79,.45)';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(68,68,W-136,H-136);
+
+  /* 顶部 */
+  ctx.fillStyle = '#867c6e';
+  ctx.font = '400 22px "Noto Serif SC","Songti SC",serif';
+  spacedText(ctx, '靈 魂 檔 案', W/2, 150, 5);
+  ctx.font = '400 13px "Noto Sans SC",sans-serif';
+  ctx.fillStyle = 'rgba(134,124,110,.85)';
+  spacedText(ctx, 'SOUL ARCHIVE · NO. ' + f.no + ' / 08', W/2, 188, 3);
+
+  /* 印章 */
+  ctx.save();
+  ctx.translate(W - 150, 176);
+  ctx.rotate(-0.035);
+  ctx.fillStyle = '#a23a2a';
+  ctx.fillRect(-52, -52, 104, 104);
+  ctx.strokeStyle = 'rgba(249,241,228,.35)';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(-44, -44, 88, 88);
+  ctx.fillStyle = '#f9f1e4';
+  ctx.font = '600 50px "Noto Serif SC","Songti SC",serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(f.seal, 0, 2);
+  ctx.restore();
+
+  /* 人物 */
+  ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#b0894f';
+  ctx.font = '400 18px "Noto Serif SC","Songti SC",serif';
+  spacedText(ctx, f.cat.split('').join(' '), W/2, 290, 6);
+
+  ctx.fillStyle = '#1d1a16';
+  ctx.font = '700 132px "Noto Serif SC","Songti SC",serif';
+  const nameText = f.name;
+  const nameWidth = ctx.measureText(nameText).width;
+  if(nameWidth > W - 260){
+    ctx.font = '700 110px "Noto Serif SC","Songti SC",serif';
+  }
+  spacedText(ctx, nameText, W/2, 430, 12);
+
+  ctx.fillStyle = '#867c6e';
+  ctx.font = '400 18px "Noto Sans SC",sans-serif';
+  spacedText(ctx, f.pinyin, W/2, 474, 5);
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#3b3630';
+  ctx.font = '400 22px "Noto Serif SC","Songti SC",serif';
+  ctx.fillText(f.dyn + ' · ' + f.role, W/2, 524);
+
+  /* 分隔线 */
+  ctx.strokeStyle = 'rgba(29,26,22,.16)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(150, 556);
+  ctx.lineTo(W-150, 556);
+  ctx.stroke();
+
+  /* 专属文案 */
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#a23a2a';
+  ctx.font = '400 36px "Noto Serif SC","Songti SC",serif';
+  const tagLines = wrapText(ctx, '「' + f.tagline + '」', 800);
+  let ty = 620;
+  tagLines.slice(0,3).forEach(line=>{
+    ctx.fillText(line, W/2, ty);
+    ty += 54;
+  });
+
+  /* 关键词 */
+  ctx.fillStyle = '#5c5141';
+  ctx.font = '400 22px "Noto Serif SC","Songti SC",serif';
+  ctx.fillText(f.traits.join('　·　'), W/2, ty + 26);
+
+  /* 三个短章节 */
+  let y = ty + 100;
+  ctx.strokeStyle = 'rgba(29,26,22,.14)';
+  ctx.beginPath();
+  ctx.moveTo(140, y - 26);
+  ctx.lineTo(W-140, y - 26);
+  ctx.stroke();
+
+  const blocks = [
+    ['性格底色', f.card.personality],
+    ['隐藏优势', f.card.strength],
+    ['趣味彩蛋', f.card.egg]
+  ];
+  ctx.textAlign = 'left';
+  blocks.forEach(b=>{
+    ctx.fillStyle = '#a23a2a';
+    ctx.fillRect(140, y - 2, 7, 22);
+    ctx.font = '400 19px "Noto Serif SC","Songti SC",serif';
+    ctx.fillText(b[0], 162, y + 17);
+
+    ctx.fillStyle = '#3b3630';
+    ctx.font = '400 28px "Noto Serif SC","Songti SC",serif';
+    const lines = wrapText(ctx, b[1], W - 300);
+    let by = y + 62;
+    lines.slice(0,3).forEach(line=>{
+      ctx.fillText(line, 140, by);
+      by += 45;
+    });
+    y = by + 26;
+  });
+
+  /* 灵魂成分条形图 */
+  const chartTop = Math.max(y + 8, 1240);
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#867c6e';
+  ctx.font = '400 15px "Noto Sans SC",sans-serif';
+  spacedText(ctx, '灵 魂 成 分', W/2, chartTop, 3);
+
+  const chartItems = DIMS.map(d=>({label:d.label, val:Math.round(res.index[d.key])})) ;
+  const rowH = 36;
+  const barX = 330, barW = 540;
+  ctx.textAlign = 'left';
+  chartItems.forEach((d,i)=>{
+    const ry = chartTop + 42 + i * rowH;
+    ctx.fillStyle = '#5c5141';
+    ctx.font = '400 16px "Noto Serif SC","Songti SC",serif';
+    ctx.fillText(d.label, 140, ry + 12);
+
+    ctx.fillStyle = 'rgba(29,26,22,.08)';
+    ctx.fillRect(barX, ry, barW, 8);
+
+    const grad = ctx.createLinearGradient(barX, 0, barX + barW, 0);
+    grad.addColorStop(0,'#a23a2a');
+    grad.addColorStop(1,'#b0894f');
+    ctx.fillStyle = grad;
+    ctx.fillRect(barX, ry, Math.max(4, barW * d.val / 100), 8);
+
+    ctx.fillStyle = '#867c6e';
+    ctx.font = '400 14px "Noto Sans SC",sans-serif';
+    ctx.fillText(String(d.val), barX + barW + 22, ry + 10);
+  });
+
+  /* 页脚 */
+  ctx.strokeStyle = 'rgba(29,26,22,.14)';
+  ctx.beginPath();
+  ctx.moveTo(140, H-160);
+  ctx.lineTo(W-140, H-160);
+  ctx.stroke();
+
+  ctx.fillStyle = '#1d1a16';
+  ctx.font = '400 22px "Noto Serif SC","Songti SC",serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('测测你的灵魂对应哪位中国历史人物', W/2, H-108);
+  ctx.fillStyle = '#867c6e';
+  ctx.font = '400 14px "Noto Sans SC",sans-serif';
+  ctx.fillText('趣味人格测试 · 非专业心理测评 · 仅供娱乐', W/2, H-78);
+
+  return true;
+}
+
+async function saveShareCard(){
+  if(!state.result) return;
+  const f = state.result.figure;
+  el.saveCardBtn.disabled = true;
+  el.saveCardBtn.textContent = '正在生成…';
+
+  try{
+    if(document.fonts && document.fonts.ready){
+      await Promise.race([
+        document.fonts.ready,
+        new Promise(resolve=>setTimeout(resolve, 2500))
+      ]);
+    }
+    const ok = drawShareCard(f, state.result);
+    if(!ok) throw new Error('canvas unavailable');
+
+    const finishDownload = (url, revoke)=>{
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '灵魂档案-' + f.name + '.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      if(revoke) setTimeout(()=>URL.revokeObjectURL(url), 4000);
+      toast('分享卡已生成 · 可在下载里查看');
+    };
+
+    if(el.canvas.toBlob){
+      el.canvas.toBlob(blob=>{
+        if(!blob){ toast('生成失败，可直接长按截图保存'); return; }
+        finishDownload(URL.createObjectURL(blob), true);
+      }, 'image/png');
+    }else{
+      finishDownload(el.canvas.toDataURL('image/png'), false);
+    }
+  }catch(err){
+    toast('生成失败，可直接长按页面截图保存');
+  }finally{
+    setTimeout(()=>{
+      el.saveCardBtn.disabled = false;
+      el.saveCardBtn.textContent = '保存分享卡';
+    }, 500);
+  }
+}
+
+function buildShareText(){
+  const f = state.result.figure;
+  const res = state.result;
+  const dims = DIMS.map(d=>({label:d.label, val:Math.round(res.index[d.key])}))
+                   .sort((a,b)=>b.val-a.val)
+                   .map(d=>d.label + ' ' + d.val).join(' · ');
+  return '【灵魂档案】我的灵魂对应：' + f.name + '（' + f.dyn + ' · ' + f.role + '）\n'
+       + '「' + f.tagline + '」\n'
+       + '灵魂成分：' + dims + '\n'
+       + '性格底色：' + f.personality + '\n'
+       + '隐藏优势：' + f.strength + '\n'
+       + '趣味彩蛋：' + f.egg + '\n'
+       + '—— 测测你的灵魂对应哪位中国历史人物\n'
+       + '#灵魂档案 #测测你的灵魂古人 #国风人格测试';
+}
+
+async function copyResult(){
+  if(!state.result) return;
+  const text = buildShareText();
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(text);
+      toast('结果文案已复制');
+      return;
+    }
+    throw new Error('no clipboard');
+  }catch(err){
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try{
+      const ok = document.execCommand('copy');
+      toast(ok ? '结果文案已复制' : '复制失败，请长按选择文字');
+    }catch(e){
+      toast('复制失败，请长按选择文字');
+    }
+    ta.remove();
+  }
+}
+
+/* ============================================================
+   九、事件绑定
+============================================================ */
+el.qPanel.addEventListener('click', function(e){
+  const btn = e.target.closest('.opt');
+  if(!btn || !el.qPanel.contains(btn)) return;
+  choose(Number(btn.getAttribute('data-index')));
+});
+
+el.startBtn.addEventListener('click', function(){
+  if(hasProgress()){ resumeTest(); }
+  else{ beginTest(); }
+});
+
+el.restartLink.addEventListener('click', function(){
+  beginTest();
+});
+
+el.quizHome.addEventListener('click', function(){
+  setView('home');
+  syncHomeCta();
+});
+
+el.prevBtn.addEventListener('click', function(){
+  if(state.locked || state.current === 0) return;
+  goQuestion(state.current - 1, -1);
+});
+
+el.retryBtn.addEventListener('click', function(){
+  beginTest();
+});
+
+el.homeBtn.addEventListener('click', function(){
+  setView('home');
+  syncHomeCta();
+});
+
+el.saveCardBtn.addEventListener('click', saveShareCard);
+el.copyBtn.addEventListener('click', copyResult);
+
+window.addEventListener('keydown', function(e){
+  if(!el.quiz.classList.contains('is-active') || state.locked) return;
+  if(e.key >= '1' && e.key <= '4'){
+    e.preventDefault();
+    choose(Number(e.key) - 1);
+  }else if(e.key === 'ArrowLeft'){
+    if(state.current > 0) goQuestion(state.current - 1, -1);
+  }
+});
+
+/* 初始化 */
+syncHomeCta();
+renderQuestion();
+if(!gateUnlocked && window.matchMedia('(pointer:fine)').matches){
+  setTimeout(function(){ el.gateInput.focus({preventScroll:true}); }, 360);
+}
+</script>
+</body>
+</html>
